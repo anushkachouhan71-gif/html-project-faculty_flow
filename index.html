@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacultyFlow | Workload Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+    <h2>🎓 FacultyFlow</h2>
+    <p class="menu-heading">MAIN MENU</p>
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#faculty">Faculty Directory</a>
+        <a href="#courses">Courses</a>
+        <a href="#workload">Workload Allocation</a>
+        <a href="#alerts">Conflict Alerts</a>
+        <a href="#timetable">Semester Timetable</a>
+        <a href="#reports">Reports</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div><h2>Department Administration</h2><p>Faculty Workload Management Portal</p></div>
+        <div class="admin"><span>Administrator</span><span class="admin-icon">A</span></div>
+    </header>
+
+    <section id="dashboard">
+        <h1>Dashboard Overview</h1>
+        <p class="description">Welcome to FacultyFlow. Monitor and manage faculty responsibilities efficiently.</p>
+        <div class="stats-container">
+            <div class="stat-card"><h3>Total Faculty</h3><p>05</p><small>Department members</small></div>
+            <div class="stat-card"><h3>Courses Offered</h3><p>08</p><small>Active semester courses</small></div>
+            <div class="stat-card"><h3>Average Workload</h3><p>12.8 hrs</p><small>Per faculty member / week</small></div>
+            <div class="stat-card"><h3>Workload Alerts</h3><p>01</p><small>Requires attention</small></div>
+        </div>
+        <div class="report-highlight"><strong>Semester snapshot:</strong> Five faculty members are assigned to eight courses. One workload allocation needs review; the remaining allocations are within the sample weekly limit.</div>
+    </section>
+
+    <section id="faculty">
+        <h2>Faculty Directory</h2>
+        <p class="section-note">Faculty profiles for the hypothetical Computer Science and Engineering department.</p>
+        <div class="control-row"><label for="facultySearch">Search faculty:</label> <input type="text" id="facultySearch" placeholder="Enter a faculty name..." oninput="filterCards('facultySearch','faculty-card')"></div>
+        <div class="faculty-grid">
+            <article class="faculty-card"><div class="faculty-avatar">SM</div><h3>Dr. Shreya Mehta</h3><p><strong>Designation:</strong> Associate Professor</p><p><strong>Department:</strong> CSE</p><p><strong>Specialisation:</strong> Database Management Systems</p><p><strong>Faculty ID:</strong> CSE-F01</p></article>
+            <article class="faculty-card"><div class="faculty-avatar">AS</div><h3>Dr. Ayush Sharma</h3><p><strong>Designation:</strong> Assistant Professor</p><p><strong>Department:</strong> CSE</p><p><strong>Specialisation:</strong> Data Structures and Algorithms</p><p><strong>Faculty ID:</strong> CSE-F02</p></article>
+            <article class="faculty-card"><div class="faculty-avatar">AR</div><h3>Dr. Akhilesh Reddy</h3><p><strong>Designation:</strong> Associate Professor</p><p><strong>Department:</strong> CSE</p><p><strong>Specialisation:</strong> Computer Networks</p><p><strong>Faculty ID:</strong> CSE-F03</p></article>
+            <article class="faculty-card"><div class="faculty-avatar">AV</div><h3>Professor Arnav Verma</h3><p><strong>Designation:</strong> Professor</p><p><strong>Department:</strong> CSE</p><p><strong>Specialisation:</strong> Artificial Intelligence</p><p><strong>Faculty ID:</strong> CSE-F04</p></article>
+            <article class="faculty-card"><div class="faculty-avatar">VM</div><h3>Dr. Vishal Mishra</h3><p><strong>Designation:</strong> Assistant Professor</p><p><strong>Department:</strong> CSE</p><p><strong>Specialisation:</strong> Operating Systems</p><p><strong>Faculty ID:</strong> CSE-F05</p></article>
+        </div>
+    </section>
+
+    <section id="courses">
+        <h2>Course Management</h2>
+        <p class="section-note">Illustrative courses assigned for the current semester.</p>
+        <div class="control-row"><label for="courseSearch">Search course:</label> <input type="text" id="courseSearch" placeholder="Enter a course name..." oninput="filterCards('courseSearch','course-card')"></div>
+        <div class="course-grid">
+            <article class="course-card"><h3>CS201 · Data Structures</h3><p>Faculty: Dr. Ayush Sharma</p><p>Credits: 4</p></article>
+            <article class="course-card"><h3>CS202 · Database Management Systems</h3><p>Faculty: Dr. Shreya Mehta</p><p>Credits: 4</p></article>
+            <article class="course-card"><h3>CS203 · Computer Networks</h3><p>Faculty: Dr. Akhilesh Reddy</p><p>Credits: 3</p></article>
+            <article class="course-card"><h3>CS204 · Artificial Intelligence</h3><p>Faculty: Professor Arnav Verma</p><p>Credits: 3</p></article>
+            <article class="course-card"><h3>CS205 · Operating Systems</h3><p>Faculty: Dr. Vishal Mishra</p><p>Credits: 4</p></article>
+            <article class="course-card"><h3>CS206 · Python Programming</h3><p>Faculty: Dr. Ayush Sharma</p><p>Credits: 3</p></article>
+            <article class="course-card"><h3>CS207 · Database Lab</h3><p>Faculty: Dr. Shreya Mehta</p><p>Credits: 2</p></article>
+            <article class="course-card"><h3>CS208 · Networks Lab</h3><p>Faculty: Dr. Akhilesh Reddy</p><p>Credits: 2</p></article>
+        </div>
+    </section>
+
+    <section id="workload">
+        <h2>Faculty Workload Allocation</h2>
+        <p class="section-note">Weekly teaching and laboratory hours. Maximum reference workload: 20 hours.</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Faculty Name</th><th>Department</th><th>Weekly Hours</th><th>Maximum Hours</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr><td>Dr. Shreya Mehta</td><td>CSE</td><td>12</td><td>20</td><td><span class="status balanced">Balanced</span></td></tr>
+                    <tr><td>Dr. Ayush Sharma</td><td>CSE</td><td>22</td><td>20</td><td><span class="status overloaded">Overloaded</span></td></tr>
+                    <tr><td>Dr. Akhilesh Reddy</td><td>CSE</td><td>10</td><td>20</td><td><span class="status balanced">Balanced</span></td></tr>
+                    <tr><td>Professor Arnav Verma</td><td>CSE</td><td>8</td><td>20</td><td><span class="status underutilised">Underutilised</span></td></tr>
+                    <tr><td>Dr. Vishal Mishra</td><td>CSE</td><td>12</td><td>20</td><td><span class="status balanced">Balanced</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="alerts">
+        <h2>Workload &amp; Conflict Alerts</h2>
+        <div class="alert"><strong>Overload Warning:</strong> Dr. Ayush Sharma is assigned 22 hours, exceeding the sample weekly limit of 20 hours by 2 hours. Consider reallocating one class or lab session.</div>
+        <div class="alert info"><strong>Schedule Review:</strong> The timetable below is a sample planning schedule. The administrator should verify room availability before publishing it.</div>
+    </section>
+
+    <section id="timetable">
+        <h2>Semester Timetable</h2>
+        <p class="section-note">Sample weekly teaching timetable · Monday to Friday · Room numbers are hypothetical.</p>
+        <div class="control-row"><label for="dayFilter">Show day:</label> <select id="dayFilter" onchange="filterTimetable()"><option value="all">All days</option><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option></select></div>
+        <div class="table-wrap">
+            <table class="data-table timetable">
+                <thead><tr><th>Day</th><th>09:00–10:00</th><th>10:00–11:00</th><th>11:15–12:15</th><th>12:15–01:15</th><th>02:00–03:00</th></tr></thead>
+                <tbody>
+                    <tr class="timetable-day" data-day="Monday"><th>Monday</th><td><span class="class-name">Data Structures</span><span class="class-faculty">Dr. Ayush Sharma · C-201</span></td><td><span class="class-name">DBMS</span><span class="class-faculty">Dr. Shreya Mehta · C-202</span></td><td><span class="class-name">Computer Networks</span><span class="class-faculty">Dr. Akhilesh Reddy · C-203</span></td><td><span class="class-name">Artificial Intelligence</span><span class="class-faculty">Prof. Arnav Verma · C-204</span></td><td><span class="class-name">Operating Systems</span><span class="class-faculty">Dr. Vishal Mishra · C-205</span></td></tr>
+                    <tr class="timetable-day" data-day="Tuesday"><th>Tuesday</th><td><span class="class-name">Python Programming</span><span class="class-faculty">Dr. Ayush Sharma · C-201</span></td><td><span class="class-name">DBMS Lab</span><span class="class-faculty">Dr. Shreya Mehta · Lab-1</span></td><td><span class="class-name">Operating Systems</span><span class="class-faculty">Dr. Vishal Mishra · C-205</span></td><td><span class="class-name">Computer Networks</span><span class="class-faculty">Dr. Akhilesh Reddy · C-203</span></td><td><span class="class-name">Tutorial / Mentoring</span><span class="class-faculty">Prof. Arnav Verma · C-204</span></td></tr>
+                    <tr class="timetable-day" data-day="Wednesday"><th>Wednesday</th><td><span class="class-name">Artificial Intelligence</span><span class="class-faculty">Prof. Arnav Verma · C-204</span></td><td><span class="class-name">Data Structures</span><span class="class-faculty">Dr. Ayush Sharma · C-201</span></td><td><span class="class-name">DBMS</span><span class="class-faculty">Dr. Shreya Mehta · C-202</span></td><td><span class="class-name">Operating Systems</span><span class="class-faculty">Dr. Vishal Mishra · C-205</span></td><td><span class="class-name">Networks Lab</span><span class="class-faculty">Dr. Akhilesh Reddy · Lab-2</span></td></tr>
+                    <tr class="timetable-day" data-day="Thursday"><th>Thursday</th><td><span class="class-name">Computer Networks</span><span class="class-faculty">Dr. Akhilesh Reddy · C-203</span></td><td><span class="class-name">Python Programming</span><span class="class-faculty">Dr. Ayush Sharma · C-201</span></td><td><span class="class-name">Artificial Intelligence</span><span class="class-faculty">Prof. Arnav Verma · C-204</span></td><td><span class="class-name">DBMS</span><span class="class-faculty">Dr. Shreya Mehta · C-202</span></td><td><span class="class-name">Operating Systems</span><span class="class-faculty">Dr. Vishal Mishra · C-205</span></td></tr>
+                    <tr class="timetable-day" data-day="Friday"><th>Friday</th><td><span class="class-name">Data Structures</span><span class="class-faculty">Dr. Ayush Sharma · C-201</span></td><td><span class="class-name">DBMS Lab</span><span class="class-faculty">Dr. Shreya Mehta · Lab-1</span></td><td><span class="class-name">Project Guidance</span><span class="class-faculty">Prof. Arnav Verma · C-204</span></td><td><span class="class-name">Networks Lab</span><span class="class-faculty">Dr. Akhilesh Reddy · Lab-2</span></td><td><span class="class-name">Operating Systems</span><span class="class-faculty">Dr. Vishal Mishra · C-205</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="reports">
+        <h2>Department Reports</h2>
+        <p class="section-note">A quick overview of the hypothetical department's faculty and workload distribution.</p>
+        <div class="report-grid">
+            <article class="report-card"><h3>Faculty Strength</h3><p class="report-number">05</p><p>Faculty members listed in the department directory.</p></article>
+            <article class="report-card"><h3>Courses Assigned</h3><p class="report-number">08</p><p>Active courses distributed among the five faculty members.</p></article>
+            <article class="report-card"><h3>Balanced Workloads</h3><p class="report-number">03 / 05</p><p>Three faculty members are within the reference workload limit.</p></article>
+            <article class="report-card"><h3>Average Weekly Hours</h3><p class="report-number">12.8</p><p>Average based on the five workload entries shown above.</p></article>
+        </div>
+        <div class="report-highlight"><strong>Workload analysis:</strong> Dr. Ayush Sharma has the highest assigned workload at 22 hours and needs a 2-hour reduction to meet the reference limit. Professor Arnav Verma has 8 assigned hours and may be considered for additional teaching or mentoring responsibilities. The other three faculty members are within the 20-hour limit.</div>
+        <p class="small-muted">Note: Faculty profiles, course allocations, workload figures, room numbers and timetable entries are fictional sample data created for this academic project. They do not represent actual university records.</p>
+    </section>
+
+    <footer><p>© 2026 FacultyFlow | Faculty Workload Planner</p></footer>
+</main>
+
+<script src="facultyflow.js"></script>
+</body>
+</html>
